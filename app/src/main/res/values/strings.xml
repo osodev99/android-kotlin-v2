@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Mi Primera App</string>
+    <string name="login">Ingresar</string>
+    <string name="curso_kotlin">Curso Kotlin</string>
+    <string name="insert_password">Ingresa tu password</string>
+    <string name="insert_user">Ingrese tu usuario</string>
+    <string name="logo_app">Logo App</string>
+    <string name="email">correo electronico</string>
+    <string name="password">******</string>
+</resources>
