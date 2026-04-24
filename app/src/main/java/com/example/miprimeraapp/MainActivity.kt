@@ -1,13 +1,15 @@
 package com.example.miprimeraapp
 
+import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.widget.Button
-import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.textfield.TextInputEditText
+import com.google.android.material.textfield.TextInputLayout
 
 const val TAG = "CONSOLA"
 
@@ -22,16 +24,33 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
+        val dato = intent.extras?.getInt("dato")
+        Log.e(TAG, "onCreate: $dato")
+
         val btn = findViewById<Button>(R.id.button)
         val email = findViewById<TextInputEditText>(R.id.etUsername)
+        val emailTil = findViewById<TextInputLayout>(R.id.tilUsername)
         val pass = findViewById<TextInputEditText>(R.id.etPassword)
+        val passTil = findViewById<TextInputLayout>(R.id.tilPassword)
 
         btn.setOnClickListener {
-            Toast.makeText(
-                this,
-                "${email.text.toString()} - ${pass.text.toString()}",
-                Toast.LENGTH_LONG
-            ).show()
+            // limpiando el error
+            emailTil.error = null
+            passTil.error = null
+
+            val emailText = email.text.toString()
+            val passText = pass.text.toString()
+
+            if (!emailText.contains('@')) {
+                emailTil.error = "Correo invalido"
+            }
+
+            if (passText.length < 3) {
+                passTil.error = "Password demasiado debil."
+            }
+
+            val intent = Intent(this, HomeActivity::class.java)
+            startActivity(intent)
         }
     }
 }
